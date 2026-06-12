@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stress Detection - LSTM Results Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=dashboard-lstm-1">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1>Stress Detection Wearable</h1>
+                <p>LSTM Model Performance & Predictions Dashboard</p>
+            </div>
+            <div class="last-updated">
+                Last updated: <span id="timestamp">--:--:--</span>
+            </div>
+        </header>
+
+        <section class="summary-cards">
+            <div class="card">
+                <div class="card-icon">Total</div>
+                <div class="card-content">
+                    <div class="card-label">LSTM Predictions</div>
+                    <div class="card-value" id="total-windows">--</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">Stress</div>
+                <div class="card-content">
+                    <div class="card-label">LSTM Stress Detected</div>
+                    <div class="card-value" id="stress-count">--</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">Calm</div>
+                <div class="card-content">
+                    <div class="card-label">LSTM No Stress</div>
+                    <div class="card-value" id="no-stress-count">--</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="live-section">
+            <div class="section-header">
+                <h2>Live Sensor Data</h2>
+                <div class="live-actions">
+                    <button class="control-button start" id="collector-start" type="button">Start</button>
+                    <button class="control-button stop" id="collector-stop" type="button">Stop</button>
+                    <div class="ble-status-chip" id="ble-status">BLE: --</div>
+                    <div class="live-status" id="live-status">Waiting for data</div>
+                </div>
+            </div>
+            <div class="live-meta">
+                <span id="collector-status">Collector: --</span>
+                <span id="live-session">Session: --</span>
+                <span id="live-file">File: --</span>
+                <span id="live-rows">Rows: --</span>
+            </div>
+            <div class="live-grid">
+                <div class="live-card">
+                    <div class="live-label">GSR Raw</div>
+                    <div class="live-value" id="live-gsr">--</div>
+                </div>
+                <div class="live-card">
+                    <div class="live-label">Skin Temp</div>
+                    <div class="live-value" id="live-temp">--</div>
+                </div>
+                <div class="live-card">
+                    <div class="live-label">Red / IR</div>
+                    <div class="live-value" id="live-ppg">--</div>
+                </div>
+                <div class="live-card">
+                    <div class="live-label">Acceleration</div>
+                    <div class="live-value compact" id="live-acc">--</div>
+                </div>
+                <div class="live-card">
+                    <div class="live-label">Last Sample</div>
+                    <div class="live-value compact" id="live-time">--</div>
+                </div>
+                <div class="live-card prediction-card">
+                    <div class="live-label">LSTM Prediction</div>
+                    <div class="live-value" id="live-prediction">--</div>
+                    <div class="live-detail" id="live-confidence">--</div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}?v=dashboard-lstm-1"></script>
+</body>
+</html>
